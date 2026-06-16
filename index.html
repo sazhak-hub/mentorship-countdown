@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<style>
+.wrap{background:#FAF6F0;border:1px solid #E8DDD0;border-radius:16px;padding:32px 40px;text-align:center;max-width:420px;font-family:'Segoe UI',Arial,sans-serif;margin:20px auto;}
+.reg-label{color:#A0876A;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:8px;}
+.reg-title{color:#5C3D1E;font-size:18px;font-weight:500;margin-bottom:26px;}
+.blocks{display:flex;justify-content:center;gap:12px;margin-bottom:22px;}
+.block{background:#F0E8DC;border:1px solid #DDD0BE;border-radius:10px;padding:14px 18px;min-width:72px;text-align:center;}
+.block-num{color:#5C3D1E;font-size:28px;font-weight:500;line-height:1;}
+.block-unit{color:#A0876A;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-top:6px;}
+.reg-dates{color:#B8997A;font-size:12px;margin-bottom:14px;}
+.reg-badge{display:inline-block;background:#E8DDD0;border:1px solid #D4C4B0;color:#7A5C3A;font-size:12px;padding:6px 22px;border-radius:20px;letter-spacing:0.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="reg-label">Registration Window</p>
+  <p class="reg-title">Closes July 20, 2026</p>
+  <div class="blocks">
+    <div class="block"><div class="block-num" id="cd-d">--</div><div class="block-unit">Days</div></div>
+    <div class="block"><div class="block-num" id="cd-h">--</div><div class="block-unit">Hrs</div></div>
+    <div class="block"><div class="block-num" id="cd-m">--</div><div class="block-unit">Min</div></div>
+    <div class="block"><div class="block-num" id="cd-s">--</div><div class="block-unit">Sec</div></div>
+  </div>
+  <p class="reg-dates">Opened July 1 &nbsp;·&nbsp; Closes July 20</p>
+  <span class="reg-badge" id="badge">Registration open</span>
+</div>
+<script>
+function tick(){
+  var end=new Date('2026-07-20T23:59:59');
+  var diff=end-new Date();
+  if(diff<=0){
+    ['cd-d','cd-h','cd-m','cd-s'].forEach(function(id){
+      document.getElementById(id).textContent='00';
+    });
+    document.getElementById('badge').textContent='Registration closed';
+    return;
+  }
+  document.getElementById('cd-d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
